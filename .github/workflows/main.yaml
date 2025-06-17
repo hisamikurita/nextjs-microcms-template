@@ -1,0 +1,53 @@
+# Github Actions での自動デプロイ設定ファイルのサンプル
+
+# name: GitHub Actions
+
+# on:
+#   push:
+#     branches: [main]
+
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     steps:
+#       #公式のアクション「actions/checkout」実行する。リポジトリをクローンしてくる
+#       - name: 📦 Get latest code
+#         uses: actions/checkout@v3
+
+#       #nodeのバージョンを指定
+#       - name: 💻 Setup node
+#         uses: actions/setup-node@v3 #公式のアクションを使用する
+#         with: #引数でバージョン指定
+#           node-version: "18"
+
+#       #モジュールのキャッシュ
+#       - name: ⚡ Cache node modules
+#         uses: actions/cache@v3
+#         with:
+#           path: node_modules
+#           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+#           restore-keys: |
+#             ${{ runner.os }}-node-
+
+#       #node moduleをインストール
+#       - name: 😉 Install modules
+#         run: npm install && npm rebuild --arch=x64 --platform=linux sharp
+#         working-directory: ./ #ディレクトリのトップで実行
+
+#       #ビルド
+#       - name: 🐶 Build Project
+#         run: npm run build
+#         working-directory: ./ #ディレクトリのトップで実行
+#         env:
+#           NEXT_PUBLIC_MICROCMS_API_KEY: ${{ secrets.NEXT_PUBLIC_MICROCMS_API_KEY }}
+#           NEXT_PUBLIC_MICROCMS_SERVICE_DOMAIN: ${{ secrets.NEXT_PUBLIC_MICROCMS_SERVICE_DOMAIN }}
+
+#       #ビルドしたファイルをFTPでアップロード
+#       - name: 🏠 Upload to FTP
+#         uses: SamKirkland/FTP-Deploy-Action@4.2.0
+#         with:
+#           server: ${{ secrets.FTP_SERVER }} #アップロード先のサーバー名
+#           username: ${{ secrets.FTP_ACCOUNT }} #アップロード先のサーバーアカウント名
+#           password: ${{ secrets.FTP_PASSWORD }} #アップロード先のサーバーパスワード
+#           local-dir: out/ #アップロードしたいファイルの階層を指定
+#           server-dir: /*******/ #アップロード先のディレクトリを指定

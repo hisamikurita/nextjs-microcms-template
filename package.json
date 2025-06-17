@@ -1,0 +1,52 @@
+{
+  "name": "nextjs-microcms-template",
+  "version": "0.1.0",
+  "description": "🚀 simple microcms template by nextjs",
+  "author": "HISAMI KURITA",
+  "license": "ISC",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "markuplint": "markuplint \"**/*.{jsx,tsx}\"",
+    "format": "prettier --write .",
+    "postbuild": "next-sitemap",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.13",
+    "gsap": "^3.13.0",
+    "next": "15.3.2",
+    "next-sitemap": "^4.2.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@markuplint/jsx-parser": "^4.7.19",
+    "@markuplint/react-spec": "^4.5.19",
+    "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.2",
+    "eslint-config-prettier": "^10.1.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.0",
+    "markuplint": "^4.12.0",
+    "microcms-js-sdk": "^3.2.0",
+    "next-export-optimize-images": "^4.6.2",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

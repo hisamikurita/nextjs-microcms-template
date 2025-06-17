@@ -1,0 +1,5 @@
+{
+  "**/*.{tsx,jsx}": ["markuplint"],
+  "**/*.{ts,tsx,js,jsx,cjs,mjs,md}": ["eslint --fix"],
+  "**/*.{ts,tsx,js,jsx,cjs,mjs,md,json,yml,yaml}": ["prettier --write"]
+}
